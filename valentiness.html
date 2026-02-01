@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Avani ✨💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 22px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ✨ Sparkly Name */
+    .sparkle {
+      font-size: 36px;
+      font-weight: bold;
+      background: linear-gradient(
+        90deg,
+        #ff4d6d,
+        #ffb3c6,
+        #ffd6e0,
+        #ff4d6d
+      );
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 0%; }
+      to { background-position: 300%; }
+    }
+
+    button {
+      padding: 10px 22px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      margin: 12px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      position: absolute;
+      pointer-events: none; /* impossible to click */
+      opacity: 0.5;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 12px;
+    }
+
+    /* 💖 Hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp linear;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120vh); opacity: 0; }
+    }
+
+    iframe {
+      width: 0;
+      height: 0;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- QUESTION CARD -->
+  <div class="card" id="question">
+    <div class="sparkle">Avani ✨</div>
+    <p>Will you be my Valentine? 🥹💘</p>
+    <button id="yes">Yes 💕</button>
+    <button id="no">No 🙄</button>
+  </div>
+
+  <!-- YES CARD -->
+  <div class="card hidden" id="answer">
+    <div class="sparkle">Avani 💖✨</div>
+    <p>You choosing yes was the only correct answer 😭</p>
+    <p>Happy Valentine’s Day 💕</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5c/Joe_Jonas_2023.jpg" alt="Joe Jonas">
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+    const answer = document.getElementById("answer");
+
+    // HEART CREATOR
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    // hearts from start
+    setInterval(createHeart, 500);
+
+    yesBtn.addEventListener("click", () => {
+      question.classList.add("hidden");
+      answer.classList.remove("hidden");
+
+      // more hearts
+      setInterval(createHeart, 200);
+
+      // CREATE MUSIC AFTER CLICK (Joe Jonas)
+      const music = document.createElement("iframe");
+      music.src = "https://www.youtube.com/embed/l5-gja10qkw?autoplay=1";
+      music.allow = "autoplay";
+      music.style.width = "0";
+      music.style.height = "0";
+      music.style.border = "0";
+      document.body.appendChild(music);
+    });
+  </script>
+
+</body>
+</html>
